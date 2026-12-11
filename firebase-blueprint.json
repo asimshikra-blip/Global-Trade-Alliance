@@ -1,0 +1,173 @@
+{
+  "entities": {
+    "Booker": {
+      "title": "Booker",
+      "description": "Sales representative / order booker in the distribution network.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "name": { "type": "string", "description": "Full name of the booker." },
+        "phone": { "type": "string", "description": "Contact phone number." },
+        "area": { "type": "string", "description": "Assigned distribution territory." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "name", "phone", "area", "createdAt", "updatedAt"]
+    },
+    "Shop": {
+      "title": "Shop",
+      "description": "Customer retail or wholesale shop linked to an optional booker.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "shopName": { "type": "string", "description": "Shop business name." },
+        "ownerName": { "type": "string", "description": "Shop owner or contact person name." },
+        "phone": { "type": "string", "description": "Shop phone number." },
+        "addressArea": { "type": "string", "description": "Shop street address or market area." },
+        "assignedBookerId": { "type": "string", "description": "Linked booker document ID (empty if unassigned)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "shopName", "ownerName", "phone", "addressArea", "assignedBookerId", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Inventory SKU item with integer paisa rate and basis-point GST.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "productCode": { "type": "string", "description": "Unique product SKU code." },
+        "name": { "type": "string", "description": "Product name." },
+        "unitRatePaisa": { "type": "integer", "description": "Unit rate in PKR paisa (1 Rs = 100 paisa)." },
+        "stockQty": { "type": "integer", "description": "Current inventory stock quantity." },
+        "gstBps": { "type": "integer", "description": "GST rate in basis points (1800 = 18.00%)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "productCode", "name", "unitRatePaisa", "stockQty", "gstBps", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Sales or Return bill with exact integer paisa totals and bounded line items.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "invoiceNo": { "type": "string", "description": "Formatted invoice number." },
+        "dateMillis": { "type": "integer", "description": "Invoice issue date epoch millis." },
+        "status": { "type": "string", "enum": ["Issued", "Paid", "Partial"] },
+        "type": { "type": "string", "enum": ["Sales", "Return"] },
+        "taxMode": { "type": "string", "enum": ["Without GST", "With GST"] },
+        "shopId": { "type": "string", "description": "Customer shop ID." },
+        "shopNameSnapshot": { "type": "string", "description": "Shop name at time of invoice." },
+        "shopPhoneSnapshot": { "type": "string", "description": "Shop phone at time of invoice." },
+        "shopAreaSnapshot": { "type": "string", "description": "Shop area/address at time of invoice." },
+        "bookerId": { "type": "string", "description": "Booker ID (empty if direct)." },
+        "bookerNameSnapshot": { "type": "string", "description": "Booker name at time of invoice." },
+        "items": { "type": "array", "description": "Bounded list of invoice line item maps (max 100)." },
+        "subtotalPaisa": { "type": "integer" },
+        "totalDiscountPaisa": { "type": "integer" },
+        "afterDiscountPaisa": { "type": "integer" },
+        "totalGstPaisa": { "type": "integer" },
+        "paidAmountPaisa": { "type": "integer" },
+        "balanceDuePaisa": { "type": "integer" },
+        "grandTotalPaisa": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId", "invoiceNo", "dateMillis", "status", "type", "taxMode",
+        "shopId", "shopNameSnapshot", "shopPhoneSnapshot", "shopAreaSnapshot",
+        "bookerId", "bookerNameSnapshot", "items",
+        "subtotalPaisa", "totalDiscountPaisa", "afterDiscountPaisa", "totalGstPaisa",
+        "paidAmountPaisa", "balanceDuePaisa", "grandTotalPaisa", "notes",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Business operating expense recorded in integer paisa.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateMillis": { "type": "integer" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "amountPaisa": { "type": "integer" },
+        "paymentAccount": { "type": "string", "enum": ["Cash", "Bank"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateMillis", "category", "description", "amountPaisa", "paymentAccount", "createdAt", "updatedAt"]
+    },
+    "LedgerEntry": {
+      "title": "LedgerEntry",
+      "description": "Double-entry accounting journal line.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "transactionGroupId": { "type": "string" },
+        "dateMillis": { "type": "integer" },
+        "referenceType": { "type": "string", "enum": ["Invoice", "Payment", "Expense", "Return"] },
+        "referenceId": { "type": "string" },
+        "referenceLabel": { "type": "string" },
+        "accountName": { "type": "string" },
+        "debitPaisa": { "type": "integer" },
+        "creditPaisa": { "type": "integer" },
+        "narration": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "transactionGroupId", "dateMillis", "referenceType", "referenceId",
+        "referenceLabel", "accountName", "debitPaisa", "creditPaisa", "narration",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Customizable invoice business profile settings.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "businessName": { "type": "string" },
+        "businessSubtitle": { "type": "string" },
+        "businessAddress": { "type": "string" },
+        "businessPhone": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "businessName", "businessSubtitle", "businessAddress", "businessPhone", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/bookers/{bookerId}": {
+      "schema": { "$ref": "#/entities/Booker" },
+      "description": "User-isolated sales bookers."
+    },
+    "/users/{userId}/shops/{shopId}": {
+      "schema": { "$ref": "#/entities/Shop" },
+      "description": "User-isolated customer shops."
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "User-isolated inventory products."
+    },
+    "/users/{userId}/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "User-isolated sales and return invoices."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "User-isolated operating expenses."
+    },
+    "/users/{userId}/ledger/{entryId}": {
+      "schema": { "$ref": "#/entities/LedgerEntry" },
+      "description": "User-isolated double-entry ledger entries."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "User-isolated business profile settings."
+    }
+  }
+}

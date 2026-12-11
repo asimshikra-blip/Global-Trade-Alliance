@@ -1,0 +1,6 @@
+{
+  "name": "AirCore Accounting",
+  "description": "Wholesale distribution accounting, PKR paisa invoicing, booker tracking, double-entry ledger, Firestore sync, and AI accountant assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
